@@ -1,7 +1,7 @@
 // 贴吧我的页精简（萱萱）
 (function(){
   let obj; try{ obj=JSON.parse($response.body); }catch(e){ $done({}); return; }
-  delete obj.vip_banner; delete obj.banner; delete obj.duxiaoman_entry; delete obj.duxiaoman;
+  obj.vip_banner=null; obj.banner=null; delete obj.duxiaoman_entry; delete obj.duxiaoman;
   delete obj.finance_tab; delete obj.recom_naws_list; delete obj.namoaixud_entry;
   if(Array.isArray(obj.zone_info)){
     obj.zone_info = obj.zone_info.filter(z => z && z.type!=="commerce" && z.type!=="banner" && z.type!=="game");
