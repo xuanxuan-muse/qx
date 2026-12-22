@@ -1,0 +1,2 @@
+# qx
+Quantumult X rules
