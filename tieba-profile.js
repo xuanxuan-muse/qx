@@ -18,7 +18,7 @@
     obj.zone_info=obj.zone_info.filter(z=>z && !bad[z.type]);
     obj.zone_info.forEach(cleanZone);
   } else if(obj.zone_info && typeof obj.zone_info==="object"){
-    for(const k in obj.zone_info){
+    delete obj.zone_info["1"]; delete obj.zone_info["2"]; for(const k in obj.zone_info){
       const z=obj.zone_info[k];
       if(z && typeof z==="object" && (bad[z.type] || Object.keys(z).some(x=>bad[x] && Object.keys(z).length===1))) delete obj.zone_info[k];
       else cleanZone(z);
